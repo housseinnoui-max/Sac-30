@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chik & Sac - حقائب نسائية</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:'Cairo',sans-serif;
+}
+
+body{
+  background:#f6f0f2;
+  color:#333;
+}
+
+/* ====== HEADER ====== */
+header{
+  background:linear-gradient(90deg,#7a2c4a,#d36c9b);
+  padding:18px;
+  text-align:center;
+  color:#fff;
+  font-size:22px;
+  font-weight:bold;
+}
+
+/* ====== SLIDER ====== */
+.slider{
+  width:100%;
+  max-width:100%;
+  margin:auto;
+  position:relative;
+  height:360px;
+  overflow:hidden;
+  background:#000;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+
+.slide.active{opacity:1}
+
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#000;
+}
+
+/* arrows */
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,0.5);
+  color:#fff;
+  border:none;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:18px;
+  z-index:10;
+}
+
+.arrow.left{right:10px}
+.arrow.right{left:10px}
+
+/* dots */
+.dots{
+  position:absolute;
+  bottom:12px;
+  width:100%;
+  text-align:center;
+}
+
+.dot{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  margin:4px;
+  background:#ccc;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.dot.active{background:#d36c9b}
+
+/* ====== PRODUCT CARD ====== */
+.card{
+  background:#fff;
+  margin:25px 15px;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  text-align:center;
+}
+
+.card h2{
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.price{
+  font-size:28px;
+  color:#d36c9b;
+  margin:15px 0;
+}
+
+.card p{
+  font-size:16px;
+  color:#666;
+}
+
+/* ====== FORM ====== */
+form{
+  background:#fff;
+  margin:20px 15px;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+label{
+  display:block;
+  margin-top:15px;
+  font-weight:bold;
+}
+
+input, select, textarea{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-size:15px;
+}
+
+button{
+  margin-top:20px;
+  width:100%;
+  padding:14px;
+  background:#d36c9b;
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#b65582;
+}
+
+/* ====== WHATSAPP BUTTON ====== */
+.whatsapp-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  width:60px;
+  height:60px;
+  background:#25d366;
+  color:#fff;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  z-index:1000;
+  text-decoration:none;
+}
+
+.whatsapp-btn:hover{
+  background:#1ebe5d;
+}
+</style>
+</head>
+
+<body>
+
+<header>Chik & Sac – حقائب نسائية</header>
+
+<!-- SLIDER -->
+<div class="slider">
+
+<button class="arrow left" onclick="prevSlide()">
+  <i class="fa fa-chevron-right"></i>
+</button>
+
+<button class="arrow right" onclick="nextSlide()">
+  <i class="fa fa-chevron-left"></i>
+</button>
+
+<div class="slide active"><img src="slide1.jpg" alt="Slide 1"></div>
+<div class="slide"><img src="slide2.jpg" alt="Slide 2"></div>
+<div class="slide"><img src="slide3.jpg" alt="Slide 3"></div>
+<div class="slide"><img src="slide4.jpg" alt="Slide 4"></div>
+<div class="slide"><img src="slide5.jpg" alt="Slide 5"></div>
+<div class="slide"><img src="slide6.jpg" alt="Slide 6"></div>
+<div class="slide"><img src="slide7.jpg" alt="Slide 7"></div>
+
+<div class="dots"></div>
+</div>
+
+<!-- PRODUCT -->
+<div class="card">
+  <h2>حقيبة نسائية عصرية</h2>
+  <div class="price">4500 دج</div>
+  <p>تصميم أنيق – جودة عالية – مناسبة لكل المناسبات</p>
+</div>
+
+<!-- FORM -->
+<form>
+  <label>الاسم واللقب</label>
+  <input type="text" placeholder="ادخل اسمك الكامل" required>
+
+  <label>رقم الهاتف</label>
+  <input type="tel" placeholder="ادخل رقمك" required>
+
+  <label>الولاية</label>
+  <select required>
+    <option value="">اختر الولاية</option>
+    <option value="أدرار">أدرار</option>
+    <option value="الشلف">الشلف</option>
+    <option value="الأغواط">الأغواط</option>
+    <option value="أم البواقي">أم البواقي</option>
+    <option value="باتنة">باتنة</option>
+    <option value="بجاية">بجاية</option>
+    <option value="بسكرة">بسكرة</option>
+    <option value="بشار">بشار</option>
+    <option value="البليدة">البليدة</option>
+    <option value="البويرة">البويرة</option>
+    <option value="تمنراست">تمنراست</option>
+    <option value="تبسة">تبسة</option>
+    <option value="تلمسان">تلمسان</option>
+    <option value="تيارت">تيارت</option>
+    <option value="تيزي وزو">تيزي وزو</option>
+    <option value="الجزائر">الجزائر</option>
+    <option value="جيجل">جيجل</option>
+    <option value="سطيف">سطيف</option>
+    <option value="سعيدة">سعيدة</option>
+    <option value="سكيكدة">سكيكدة</option>
+    <option value="سيدي بلعباس">سيدي بلعباس</option>
+    <option value="عنابة">عنابة</option>
+    <option value="قالمة">قالمة</option>
+    <option value="قسنطينة">قسنطينة</option>
+    <option value="المدية">المدية</option>
+    <option value="مستغانم">مستغانم</option>
+    <option value="المسيلة">المسيلة</option>
+    <option value="معسكر">معسكر</option>
+    <option value="ورقلة">ورقلة</option>
+    <option value="وهران">وهران</option>
+    <option value="البيض">البيض</option>
+    <option value="إليزي">إليزي</option>
+    <option value="برج بوعريريج">برج بوعريريج</option>
+    <option value="بومرداس">بومرداس</option>
+    <option value="الطارف">الطارف</option>
+    <option value="تندوف">تندوف</option>
+    <option value="تيسمسيلت">تيسمسيلت</option>
+    <option value="الوادي">الوادي</option>
+    <option value="خنشلة">خنشلة</option>
+    <option value="سوق أهراس">سوق أهراس</option>
+    <option value="تيبازة">تيبازة</option>
+    <option value="ميلة">ميلة</option>
+    <option value="عين الدفلة">عين الدفلة</option>
+    <option value="النعامة">النعامة</option>
+    <option value="عين تيموشنت">عين تيموشنت</option>
+    <option value="غرداية">غرداية</option>
+    <option value="غليزان">غليزان</option>
+  </select>
+
+  <label>ملاحظات</label>
+  <textarea placeholder="اكتب ملاحظاتك إن وجدت"></textarea>
+
+  <button type="submit">تأكيد الطلب</button>
+</form>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/213796024565" class="whatsapp-btn" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+let slides=document.querySelectorAll('.slide');
+let dotsContainer=document.querySelector('.dots');
+let index=0;
+
+slides.forEach((_,i)=>{
+  let d=document.createElement('span');
+  d.className='dot'+(i==0?' active':'');
+  d.onclick=()=>showSlide(i);
+  dotsContainer.appendChild(d);
+});
+
+let dots=document.querySelectorAll('.dot');
+
+function showSlide(i){
+  slides[index].classList.remove('active');
+  dots[index].classList.remove('active');
+  index=i;
+  slides[index].classList.add('active');
+  dots[index].classList.add('active');
+}
+
+function nextSlide(){
+  showSlide((index+1)%slides.length);
+}
+
+function prevSlide(){
+  showSlide((index-1+slides.length)%slides.length);
+}
+
+setInterval(nextSlide,4000);
+</script>
+
+</body>
+</html>
